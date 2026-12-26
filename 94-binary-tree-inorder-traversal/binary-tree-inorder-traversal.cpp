@@ -11,19 +11,20 @@
  */
 class Solution {
 public:
-     void inOrder(TreeNode* node , vector<int> &ans ){
-        if(node == nullptr)
-         return ;
-         inOrder( node -> left , ans );
-         ans.push_back( node -> val);
-         inOrder( node -> right , ans );
 
+     void fun(TreeNode* root , vector<int>&ans){
+        if(root == NULL){
+            return ;
+        }
+        fun(root->left , ans );
+        ans.push_back(root->val);
+        fun(root->right , ans );
      }
 
+
     vector<int> inorderTraversal(TreeNode* root) {
-        vector<int> ans ;
-        inOrder( root , ans);
-        return ans ;
-        
+       vector<int>ans ;
+       fun(root , ans );
+       return ans;
     }
 };
