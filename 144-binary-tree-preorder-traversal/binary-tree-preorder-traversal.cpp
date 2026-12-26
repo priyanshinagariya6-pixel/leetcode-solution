@@ -11,26 +11,17 @@
  */
 class Solution {
 public:
-        void preOrder(TreeNode* node , vector<int> &ans  ){
-            if(node == nullptr )
-            return ;
-           ans.push_back( node -> val );
-          
-            preOrder( node -> left , ans  );
-            preOrder( node -> right , ans  );
-
-
+    void fun(TreeNode* root , vector<int>&ans){
+        if(root == NULL){
+            return  ;
         }
-       
-
-
-
-
-    vector<int> preorderTraversal(TreeNode* root) {
-
-        vector<int> ans ;
-           preOrder( root , ans );
-           return ans ;
+        ans.push_back(root->val);
+        fun(root->left , ans);
+        fun(root->right , ans );
     }
-    
+    vector<int> preorderTraversal(TreeNode* root) {
+       vector<int>ans ;
+       fun( root , ans );
+       return ans ; 
+    }
 };
